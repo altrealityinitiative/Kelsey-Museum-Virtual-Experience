@@ -1,0 +1,73 @@
+{
+  "catalogId": "ARF-251",
+  "name": "Latin Inscription",
+  "character": "lucius",
+  "material": "Stone",
+  "era": "Roman Empire",
+  "region": "Ancient Rome",
+  "description": "A carved stone tablet containing official Roman records, giving us vital clues about their laws and daily administration.",
+  "didYouKnow": "Roman inscriptions often used abbreviations for common words, similar to modern texting acronyms.",
+  "history": "Epigraphy provides some of our most direct and unedited sources of information about Roman daily life.",
+  "ar": {
+    "position": [0, -0.0625, 0.25],
+    "rotation": [0, 1, 0],
+    "scale": 2.5
+  },
+  "quiz": [
+    {
+      "prompt": "What material carries the inscription?",
+      "choices": [
+        "Wood",
+        "Silver",
+        "Stone",
+        "Glass"
+      ],
+      "answer": 2,
+      "explanation": "The artifact is a carved stone tablet."
+    },
+    {
+      "prompt": "What does the tablet contain?",
+      "choices": [
+        "Official Roman records",
+        "Modern recipes",
+        "Printed newspapers",
+        "A painted portrait"
+      ],
+      "answer": 0,
+      "explanation": "The description identifies official Roman records."
+    },
+    {
+      "prompt": "What can these records help us understand?",
+      "choices": [
+        "Space travel",
+        "Modern banking",
+        "Ocean currents",
+        "Roman laws and administration"
+      ],
+      "answer": 3,
+      "explanation": "The tablet gives clues about Roman laws and daily administration."
+    },
+    {
+      "prompt": "What writing shortcut did Roman inscriptions often use?",
+      "choices": [
+        "Emoji",
+        "Abbreviations",
+        "Invisible ink",
+        "Blank spaces only"
+      ],
+      "answer": 1,
+      "explanation": "The Did You Know section compares their abbreviations to modern texting."
+    },
+    {
+      "prompt": "What field provides direct evidence from inscriptions?",
+      "choices": [
+        "Astronomy",
+        "Botany",
+        "Epigraphy",
+        "Meteorology"
+      ],
+      "answer": 2,
+      "explanation": "The historical context names epigraphy as a direct source of information about Roman life."
+    }
+  ]
+}

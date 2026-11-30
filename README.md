@@ -1,51 +1,71 @@
-### Your Exported Project
-This zip contains your project source code, assets, image targets, and configuration needed to build and publish your 8th Wall project. It does not connect to any 8th Wall services, so will work even after the 8th Wall servers are shut down.
+# Kelsey Museum Virtual Experience
 
-### Setup
-If node/npm are not installed, install using https://github.com/nvm-sh/nvm or https://nodejs.org/en/download.
+A React museum guide layered over an exported 8th Wall ECS experience. React owns the museum pages, saved visitor progress, navigation, quizzes, and inline GLB viewer; 8th Wall owns camera tracking and recognized target interactions.
 
-Run `npm install` in this folder.
+## Development
 
-### Development
-Run `npm run serve` to run the development server.
+Install dependencies using the package manager and lockfile chosen by your team, then run:
 
-#### Testing on Mobile
-To test your project on mobile devices, especially for AR experiences that require camera access, you'll need to serve your development server over HTTPS. We recommend using [ngrok](https://ngrok.com/) to create a secure tunnel to your local server. After setting up ngrok, add the following configuration to `config/webpack.config.js` under the `devServer` section:
-
-```javascript
-devServer: {
-  // ... existing config
-  allowedHosts: ['.ngrok-free.dev']
-}
+```sh
+npm run serve
+npm run typecheck
+npm run build
 ```
 
-### Publishing
-Run `npm run build` to generate a production build. The resulting build will be in `dist/`. You can host this bundle on any web server you want.
+`serve` starts webpack-dev-server; use its printed URL. `build` writes the deployable site to `dist/`, including the bundled runtime, models, and image targets. Camera testing requires a browser secure context (localhost or HTTPS) and camera permission. The repository currently contains both npm and pnpm lockfiles; avoid alternating package managers or regenerating both in the same change.
 
-### Project Overview
-- `src/`: Contains all your original project code and assets.
-    - Your scene graph is in `src/.expanse.json`. If you are on Mac and don't see this, press `Cmd + Shift + .` to show hidden files.
-    - References to asset bundles will need to be updated. Asset bundles are now plain folders. For example,
-      - GLTF bundles need to be updated to the `.gltf` file in the folder, i.e., if your model is at `assets/mymodel.gltf/`, update your code to reference `assets/mymodel.gltf/mymodel_file.gltf`.
-      - Custom `.font8` fonts need to be updated to the `.font8` file in the folder, i.e., if your font is at `assets/myfont.font8/`, update your code to reference `assets/myfont.font8/myfont_file.font8`.
-- `image-targets/`: Contains your project's image targets (if any).
-  - The image target with the `_target` suffix is the image target loaded by the engine. The others are used for various display purposes, but are exported for your convenience.
-  - To enable image targets, call this in `app.js` or `app.ts` file. (Note: `app.js` or `app.ts` may not be created by default; you will need to create this file yourself.) The autoload targets will have a `"loadAutomatically": true` property in their json file.
-```javascript
-const onxrloaded = () => {
-  XR8.XrController.configure({
-    imageTargetData: [
-      require('../image-targets/target1.json'),
-      require('../image-targets/target2.json'),
-    ],
-  })
-}
-window.XR8 ? onxrloaded() : window.addEventListener('xrloaded', onxrloaded)
+## Project layout
+
+```text
+src/
+  app.ts                    Explicit application startup imports
+  app/                      React root, navigation, discovery state
+  ui/components/            Shared UI (viewer, dialogs, quiz, audio)
+  ui/pages/                 Museum and visitor pages
+  artifacts/<Key>/          One folder per artifact: artifact.json, model, image target (see its README)
+  characters/<key>/         One folder per character: character.json, portrait, comic
+  content/                  Content loader/validator (registry.ts), types, regions.json
+  ar/
+    components/             Registered 8th Wall ECS components
+    configureImageTargets.ts  XR8 image-target setup
+    camera.ts               Camera lifecycle and permission states
+  styles/                   React and legacy overlay stylesheets
+  types/                    Asset and browser integration declarations
+  assets/maps/              Region maps referenced by content/regions.json
+  .expanse.json             Exported scene, spaces, entities, component schemas
+  .dependencies/            Exported Studio dependency metadata
+  index.html                Runtime scripts, stylesheet, React mount point
+config/                     Webpack, asset loader, generated entry
+external/                   Vendored 8th Wall runtime and resources
+unused-assets/              Parked models, targets, and characters (not bundled)
 ```
-- `config/`: Contains the necessary webpack configuration and typescript definitions to support project development.
-- `external/`: Contains dependencies used by your project, loaded in `index.html`.
-  - If you are not using the XR Engine, you can remove the xr.js script tag from `index.html` and delete the `external/xr/` folder to save bandwidth.
-  - You can also customize whether `face`, `slam`, or both, are loaded on the `data-preload-chunks` attribute.
 
-### Final Notes
-Please reach out to support@8thwall.com with any questions not yet answered in the docs. Thank you for being part of 8th Wall's story!
+## Startup and integration
+
+1. `index.html` loads the ECS runtime and begins loading the XR8 library.
+2. The generated webpack entry imports `src/app.ts`, configures one image target per artifact folder, registers ECS components, adds each artifact's image-target entity and model to the exported scene, and exposes a guarded `initializeMuseumScene` function before mounting React.
+3. The app starts at character selection. The first Scan action initializes the exported scene and camera; leaving Scan pauses XR8 while pages and the inline viewer remain usable.
+4. Each generated model carries `ArtifactTapHook`, which dispatches `AR_MODEL_CLICKED` with `{ artifact }` (the folder key). React saves the discovery locally and opens its detail page.
+5. Artifact details use `@google/model-viewer` with the repository's GLB assets. The viewer is separate from 8th Wall scanning, so model rotation and zoom do not require camera access.
+
+New executable modules must be imported explicitly. Adding a helper, declaration, or test file no longer causes it to execute at startup. Register new ECS components through `src/app.ts` before scene initialization. Keep registration names and schemas aligned with `.expanse.json`; moving a TypeScript file does not require renaming its registered component.
+
+## Extending the experience
+
+- Add or edit artifacts and characters by folder; see [`src/artifacts/README.md`](src/artifacts/README.md). No code, scene, or registration changes are needed. Content is checked at startup, and problems stop the app with a list naming each folder and field.
+- Artifact folder names are saved in visitors' progress. Renaming one makes visitors lose that discovery.
+- Add pages under `src/ui/pages/` and wire navigation in `src/app/App.tsx`. Keep state ownership in the app unless a feature needs its own state.
+- Visitor styles are bundled through `styles/ReactApp.css`; `overlay.css` remains available for the exported runtime.
+- Treat `external/` and scene export metadata as vendor/export inputs. Do not casually format or rewrite them.
+
+## Verification checklist
+
+Run type checking and the production build after changes. For camera-enabled device validation:
+
+- Open the camera; scan each configured target and verify model visibility.
+- Tap each model, check its detail page and collection unlock, and repeat scans without duplicate unlocks.
+- Browse characters, character details, comics, and artifacts through the sidebar.
+- Open each discovered artifact, load its inline GLB, rotate, zoom, reset, expand, retry, and return with Back.
+- Verify leaving Scan pauses the camera and returning to Scan resumes it without duplicate discoveries.
+- Check saved favorites, discoveries, selected character, filters, quizzes, maps, text size, contrast, audio fallback, keyboard focus, and reload behavior.
+- During development, edit an imported page and the scene export to verify rebuilding and scene updates.
