@@ -22,39 +22,39 @@ src/
   app/                      React root, navigation, discovery state
   ui/components/            Shared UI (viewer, dialogs, quiz, audio)
   ui/pages/                 Museum and visitor pages
-  content/                  Museum records and their TypeScript interfaces
+  artifacts/<Key>/          One folder per artifact: artifact.json, model, image target (see its README)
+  characters/<key>/         One folder per character: character.json, portrait, comic
+  content/                  Content loader/validator (registry.ts), types, regions.json
   ar/
     components/             Registered 8th Wall ECS components
     configureImageTargets.ts  XR8 image-target setup
     camera.ts               Camera lifecycle and permission states
   styles/                   React and legacy overlay stylesheets
   types/                    Asset and browser integration declarations
-  assets/                   Models and museum images (stable public paths)
+  assets/maps/              Region maps referenced by content/regions.json
   .expanse.json             Exported scene, spaces, entities, component schemas
   .dependencies/            Exported Studio dependency metadata
   index.html                Runtime scripts, stylesheet, React mount point
 config/                     Webpack, asset loader, generated entry
 external/                   Vendored 8th Wall runtime and resources
-image-targets/              Tracking definitions and source images
+unused-assets/              Parked models, targets, and characters (not bundled)
 ```
 
 ## Startup and integration
 
 1. `index.html` loads the ECS runtime and begins loading the XR8 library.
-2. The generated webpack entry imports `src/app.ts`, configures image targets, registers ECS components, and exposes a guarded `initializeMuseumScene` function before mounting React.
+2. The generated webpack entry imports `src/app.ts`, configures one image target per artifact folder, registers ECS components, adds each artifact's image-target entity and model to the exported scene, and exposes a guarded `initializeMuseumScene` function before mounting React.
 3. The app starts at character selection. The first Scan action initializes the exported scene and camera; leaving Scan pauses XR8 while pages and the inline viewer remain usable.
-4. `ChangeSceneModelHook` dispatches `AR_MODEL_CLICKED` with `{ targetScene }`. React maps the exact exported exhibit name to an artifact, saves the discovery locally, and opens its detail page.
+4. Each generated model carries `ArtifactTapHook`, which dispatches `AR_MODEL_CLICKED` with `{ artifact }` (the folder key). React saves the discovery locally and opens its detail page.
 5. Artifact details use `@google/model-viewer` with the repository's GLB assets. The viewer is separate from 8th Wall scanning, so model rotation and zoom do not require camera access.
 
 New executable modules must be imported explicitly. Adding a helper, declaration, or test file no longer causes it to execute at startup. Register new ECS components through `src/app.ts` before scene initialization. Keep registration names and schemas aligned with `.expanse.json`; moving a TypeScript file does not require renaming its registered component.
 
 ## Extending the experience
 
-- Edit museum content in `src/content/museum.ts`; record shapes live in `types.ts`. Artifact dictionary keys are integration identifiers and differ from display IDs such as `ARF-203`.
+- Add or edit artifacts and characters by folder; see [`src/artifacts/README.md`](src/artifacts/README.md). No code, scene, or registration changes are needed. Content is checked at startup, and problems stop the app with a list naming each folder and field.
+- Artifact folder names are saved in visitors' progress. Renaming one makes visitors lose that discovery.
 - Add pages under `src/ui/pages/` and wire navigation in `src/app/App.tsx`. Keep state ownership in the app unless a feature needs its own state.
-- Keep exact exported scene names in `src/app/progress.ts` when changing scan mappings.
-- Add tracking definitions under `image-targets/` and include them in `configureImageTargets.ts`.
-- Keep model and image filenames stable: the scene and content refer to them. The asset loader exports public URLs rather than embedding files.
 - Visitor styles are bundled through `styles/ReactApp.css`; `overlay.css` remains available for the exported runtime.
 - Treat `external/` and scene export metadata as vendor/export inputs. Do not casually format or rewrite them.
 

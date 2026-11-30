@@ -1,7 +1,6 @@
-export const artifactKeys = ["Augustus", "Coin", "Inscription", "Jackal"] as const;
-export type ArtifactKey = typeof artifactKeys[number];
-export const characterKeys = ["callityche", "lucius", "marcus"] as const;
-export type CharacterKey = typeof characterKeys[number];
+import {isArtifact, isCharacter} from "../content/registry";
+import type {ArtifactKey, CharacterKey} from "../content/types";
+export type {ArtifactKey, CharacterKey};
 export const STORAGE_KEY = "kelsey-visitor-v1";
 export interface Progress {
   version: 1;
@@ -12,7 +11,6 @@ export interface Progress {
   highContrast: boolean;
 }
 export const freshProgress = (): Progress => ({version: 1, discovered: [], favorites: [], character: null, largeText: false, highContrast: false});
-export const isArtifact = (value: unknown): value is ArtifactKey => artifactKeys.includes(value as ArtifactKey);
 export function parseProgress(raw: string | null): Progress {
   try {
     const value = JSON.parse(raw || "null");
@@ -21,7 +19,7 @@ export function parseProgress(raw: string | null): Progress {
     return {
       version: 1, discovered,
       favorites: [...new Set<ArtifactKey>(Array.isArray(value.favorites) ? value.favorites.filter((id: unknown) => isArtifact(id) && discovered.includes(id)) : [])],
-      character: characterKeys.includes(value.character) ? value.character : null,
+      character: isCharacter(value.character) ? value.character : null,
       largeText: value.largeText === true, highContrast: value.highContrast === true,
     };
   } catch { return freshProgress(); }
@@ -40,8 +38,4 @@ export function collectionProgress(ids: readonly string[], discovered: readonly 
   const count = ids.filter(id => discovered.includes(id)).length;
   return {count, total: ids.length, complete: ids.length > 0 && count === ids.length};
 }
-const scanTargets: Record<string, ArtifactKey> = {
-  "Exhibit-Augustus": "Augustus", "Exhibit-Philip": "Coin",
-  "Exhibit-Inscription": "Inscription", "Exhibit-Jackal": "Jackal",
-};
-export const scannedArtifact = (scene: string): ArtifactKey | undefined => Object.prototype.hasOwnProperty.call(scanTargets, scene) ? scanTargets[scene] : undefined;
+

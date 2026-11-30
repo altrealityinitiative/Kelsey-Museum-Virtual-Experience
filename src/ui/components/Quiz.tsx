@@ -1,5 +1,5 @@
 import React, {useState} from "react";
-import type {QuizQuestion} from "../../content/experiences";
+import type {QuizQuestion} from "../../content/types";
 export interface QuizState {index: number; selected: number | null; submitted: boolean; score: number; finished: boolean;}
 export const initialQuiz = (): QuizState => ({index: 0, selected: null, submitted: false, score: 0, finished: false});
 export function submitAnswer(state: QuizState, answer: number): QuizState {

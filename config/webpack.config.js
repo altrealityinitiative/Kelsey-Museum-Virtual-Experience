@@ -14,9 +14,10 @@ const makeTsLoader = () => ({
   exclude: /node_modules/,
 })
 
+// Content files resolve to their served path; JSON stays parsed data.
 const makeAssetLoader = () => ({
-  test: /\..*$/,
-  include: [path.join(srcPath, 'assets')],
+  test: /\.(glb|gltf|png|jpe?g|webp|svg)$/i,
+  include: ['assets', 'artifacts', 'characters'].map(dir => path.join(srcPath, dir)),
   loader: path.join(__dirname, 'asset-loader.js'),
 })
 
@@ -56,11 +57,13 @@ const config = {
           to: path.join(distPath, 'ReactApp.css'),
           noErrorOnMissing: true,
         },
-        {
-          from: path.join(rootPath, 'image-targets'),
-          to: path.join(distPath, 'image-targets'),
+        // Artifact and character folders are served as-is; their JSON is bundled, so skip it.
+        ...['artifacts', 'characters'].map(dir => ({
+          from: path.join(srcPath, dir),
+          to: path.join(distPath, dir),
+          globOptions: {ignore: ['**/*.json', '**/*.md', '**/.DS_Store']},
           noErrorOnMissing: true,
-        },
+        })),
       ],
     }),
     createVirtualEntryPlugin({

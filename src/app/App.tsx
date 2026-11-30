@@ -1,10 +1,9 @@
 import React, {useEffect, useLayoutEffect, useRef, useState} from "react";
 import {useNavigation} from "./navigation";
 import type {Destination} from "./navigation";
-import {discover, loadProgress, scannedArtifact, STORAGE_KEY, toggleFavorite} from "./progress";
+import {discover, loadProgress, STORAGE_KEY, toggleFavorite} from "./progress";
 import type {ArtifactKey, CharacterKey} from "./progress";
-import {ARTIFACTS} from "../content/museum";
-import {EXPERIENCES} from "../content/experiences";
+import {ARTIFACTS, isArtifact, REGIONS} from "../content/registry";
 import {About, Characters, CharacterDetail, Collection, emptyFilters, Favorites, Tutorial} from "../ui/pages/VisitorPages";
 import {ArtifactPage} from "../ui/pages/ArtifactPage";
 import {ScanPage} from "../ui/pages/ScanPage";
@@ -31,10 +30,10 @@ export const App = () => {
     try {localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); setStorageWarning(false);} catch {setStorageWarning(true);}
   }, [progress]);
   useEffect(() => {
-    const handleClick = (event: CustomEvent<{targetScene: string}>) => {
+    const handleClick = (event: CustomEvent<{artifact: string}>) => {
       if (!acceptingScan.current) return;
-      const id = scannedArtifact(event.detail?.targetScene);
-      if (!id) return;
+      const id = event.detail?.artifact;
+      if (!isArtifact(id)) return;
       // Multiple ECS touch callbacks can arrive before React commits navigation.
       acceptingScan.current = false;
       setProgress(previous => discover(previous, id));
@@ -79,7 +78,7 @@ export const App = () => {
     </div></main>
     {overlay === "menu" && <Dialog title="Kelsey Museum" className="navigation-dialog" onClose={back}><nav aria-label="Main navigation">{menu.map(item => <button key={item.label} aria-current={destination.page === item.destination.page ? "page" : undefined} onClick={() => navigate(item.destination)}>{item.label}<span aria-hidden="true">→</span></button>)}</nav><p>Scan a supported target and tap its model to learn more.</p></Dialog>}
     {overlay === "locked" && <Dialog title="Discover this artifact" onClose={back}><p>Scan its supported target, then tap the model to unlock its details.</p><button onClick={scan}>Scan Artifact</button></Dialog>}
-    {overlay === "quiz" && detailId && progress.discovered.includes(detailId) && <Dialog title={`Quiz: ${ARTIFACTS[detailId].name}`} onClose={back}><Quiz questions={EXPERIENCES[detailId].questions}/></Dialog>}
-    {overlay === "map" && detailId && progress.discovered.includes(detailId) && <Dialog title={`Region of Origin: ${ARTIFACTS[detailId].region}`} onClose={back}><img className="region-map" src={EXPERIENCES[detailId].map} alt={`Schematic regional guide to ${ARTIFACTS[detailId].region}, around ${ARTIFACTS[detailId].region === "Ancient Rome" ? "Italy and the Mediterranean" : "Egypt and the Nile"}`}/><p>This schematic highlights the catalog's broad region. It is not to scale and does not identify an excavation site or historical boundaries.</p></Dialog>}
+    {overlay === "quiz" && detailId && progress.discovered.includes(detailId) && <Dialog title={`Quiz: ${ARTIFACTS[detailId].name}`} onClose={back}><Quiz questions={ARTIFACTS[detailId].quiz}/></Dialog>}
+    {overlay === "map" && detailId && progress.discovered.includes(detailId) && <Dialog title={`Region of Origin: ${ARTIFACTS[detailId].region}`} onClose={back}><img className="region-map" src={REGIONS[ARTIFACTS[detailId].region].map} alt={REGIONS[ARTIFACTS[detailId].region].mapAlt}/><p>This schematic highlights the catalog's broad region. It is not to scale and does not identify an excavation site or historical boundaries.</p></Dialog>}
   </div>;
 };

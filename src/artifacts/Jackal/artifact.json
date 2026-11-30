@@ -1,0 +1,73 @@
+{
+  "catalogId": "ARF-156",
+  "name": "Anubis Jackal",
+  "character": "marcus",
+  "material": "Wood",
+  "era": "New Kingdom",
+  "region": "Ancient Egypt",
+  "description": "A wooden funerary figure of a jackal representing Anubis, the Egyptian god of mummification and the afterlife.",
+  "didYouKnow": "Anubis was depicted as black because it represented the color of the fertile soil of the Nile and rebirth.",
+  "history": "During the New Kingdom, funerary practices became more elaborate and widely accessible.",
+  "ar": {
+    "position": [0, -0.028571, 0.285714],
+    "rotation": [0, 180, 0],
+    "scale": 14.285714
+  },
+  "quiz": [
+    {
+      "prompt": "What material is this jackal figure made from?",
+      "choices": [
+        "Marble",
+        "Wood",
+        "Silver",
+        "Glass"
+      ],
+      "answer": 1,
+      "explanation": "The description identifies a wooden funerary figure."
+    },
+    {
+      "prompt": "Which deity does the jackal represent?",
+      "choices": [
+        "Augustus",
+        "Jupiter",
+        "Anubis",
+        "Venus"
+      ],
+      "answer": 2,
+      "explanation": "The figure represents Anubis."
+    },
+    {
+      "prompt": "What was Anubis associated with?",
+      "choices": [
+        "Mummification and the afterlife",
+        "Coin minting",
+        "Textile trading",
+        "Road building"
+      ],
+      "answer": 0,
+      "explanation": "Anubis was the Egyptian god of mummification and the afterlife."
+    },
+    {
+      "prompt": "What did Anubis's black color symbolize?",
+      "choices": [
+        "Silver",
+        "The sea",
+        "Roman law",
+        "Fertile Nile soil and rebirth"
+      ],
+      "answer": 3,
+      "explanation": "Black represented fertile Nile soil and rebirth."
+    },
+    {
+      "prompt": "How did funerary practices change in the New Kingdom?",
+      "choices": [
+        "They disappeared",
+        "They became more elaborate and accessible",
+        "They used coins only",
+        "They stopped using figures"
+      ],
+      "answer": 1,
+      "explanation": "The historical context describes more elaborate and widely accessible practices."
+    }
+  ]
+}

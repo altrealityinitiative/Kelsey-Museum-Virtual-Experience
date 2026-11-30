@@ -1,0 +1,73 @@
+{
+  "catalogId": "ARF-203",
+  "name": "Head of Augustus",
+  "character": "callityche",
+  "material": "Marble",
+  "era": "Roman Empire",
+  "region": "Ancient Rome",
+  "description": "A practical and decorative marble portrait head of Augustus, the first Roman emperor. These were mass-produced and distributed.",
+  "didYouKnow": "Augustan portraiture always depicted him as a youthful, idealized figure regardless of his actual age.",
+  "history": "The Augustan Age (27 BCE - 14 CE) marked the beginning of the Pax Romana, a long period of peace and stability.",
+  "ar": {
+    "position": [0, -0.071429, 0.428571],
+    "rotation": [0, 0, 0],
+    "scale": 2
+  },
+  "quiz": [
+    {
+      "prompt": "What material is this portrait made from?",
+      "choices": [
+        "Wood",
+        "Marble",
+        "Silver",
+        "Terracotta"
+      ],
+      "answer": 1,
+      "explanation": "The artifact's material is marble."
+    },
+    {
+      "prompt": "Who was Augustus?",
+      "choices": [
+        "A merchant",
+        "An Egyptian god",
+        "The first Roman emperor",
+        "A scribe"
+      ],
+      "answer": 2,
+      "explanation": "The description identifies Augustus as the first Roman emperor."
+    },
+    {
+      "prompt": "How did Augustan portraits depict his age?",
+      "choices": [
+        "Always youthful",
+        "Always elderly",
+        "With no face",
+        "Different each year"
+      ],
+      "answer": 0,
+      "explanation": "Portraits presented an idealized, youthful image regardless of his age."
+    },
+    {
+      "prompt": "What began in the Augustan Age?",
+      "choices": [
+        "The New Kingdom",
+        "The Bronze Age",
+        "The Roman Republic",
+        "The Pax Romana"
+      ],
+      "answer": 3,
+      "explanation": "The historical context identifies the beginning of the Pax Romana, a long period of peace and stability."
+    },
+    {
+      "prompt": "How were these portrait heads circulated?",
+      "choices": [
+        "Never distributed",
+        "Mass-produced and distributed",
+        "Only painted on coins",
+        "Carved only in wood"
+      ],
+      "answer": 1,
+      "explanation": "The description explains that these portrait heads were mass-produced and distributed."
+    }
+  ]
+}

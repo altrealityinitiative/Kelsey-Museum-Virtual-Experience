@@ -1,8 +1,7 @@
 import React, {useEffect, useRef, useState} from "react";
 import type {ModelViewerElement} from "@google/model-viewer";
 import type {ArtifactKey} from "../../app/progress";
-import {ARTIFACTS} from "../../content/museum";
-import {EXPERIENCES} from "../../content/experiences";
+import {ARTIFACTS} from "../../content/registry";
 
 export function ArtifactViewer({id, expanded, onExpand, onClose}: {id: ArtifactKey; expanded: boolean; onExpand: () => void; onClose: () => void}) {
   const ref = useRef<ModelViewerElement>(null);
@@ -10,7 +9,7 @@ export function ArtifactViewer({id, expanded, onExpand, onClose}: {id: ArtifactK
   const [registered, setRegistered] = useState(false);
   const [status, setStatus] = useState("loading");
   const [attempt, setAttempt] = useState(0);
-  const artifact = ARTIFACTS[id]; const experience = EXPERIENCES[id];
+  const artifact = ARTIFACTS[id];
   useEffect(() => {
     let cancelled = false;
     setStatus("loading");
@@ -66,12 +65,12 @@ export function ArtifactViewer({id, expanded, onExpand, onClose}: {id: ArtifactK
     {expanded && <button className="collapse-viewer" onClick={onClose}>Close expanded view</button>}
     <div className="model-frame">
       {registered && status !== "error" ? React.createElement("model-viewer", {
-        key: `${id}-${attempt}`, ref, src: experience.model, poster: artifact.thumbnail, alt: `Interactive 3D model of ${artifact.name}`,
-        "camera-controls": true, "touch-action": "pan-y", "camera-orbit": experience.orbit, orientation: experience.orientation,
+        key: `${id}-${attempt}`, ref, src: artifact.model, poster: artifact.thumbnail, alt: `Interactive 3D model of ${artifact.name}`,
+        "camera-controls": true, "touch-action": "pan-y", "camera-orbit": artifact.viewer.orbit, orientation: artifact.viewer.orientation,
         "min-camera-orbit": "auto 5deg 40%", "max-camera-orbit": "auto 175deg 250%", "shadow-intensity": "1", "interaction-prompt": "none",
       }) : <img src={artifact.thumbnail} alt={artifact.name}/>}
     </div>
     <div className="viewer-status" role="status">{status === "loading" ? "Loading 3D model…" : status === "error" ? <>3D view could not load. The artifact image is still available. <button onClick={() => {setStatus("loading"); setAttempt(value => value + 1);}}>Retry 3D model</button></> : "Drag to rotate · Pinch or use buttons to zoom"}</div>
-    <div className="button-row viewer-buttons"><button disabled={status !== "ready"} aria-label="Zoom out" onClick={() => zoom(false)}>−</button><button disabled={status !== "ready"} aria-label="Rotate left" onClick={() => orbit(-Math.PI / 6)}>↶</button><button disabled={status !== "ready"} onClick={() => {ref.current.cameraOrbit = experience.orbit; ref.current.cameraTarget = "auto auto auto"; ref.current.fieldOfView = "auto";}}>Reset</button><button disabled={status !== "ready"} aria-label="Rotate right" onClick={() => orbit(Math.PI / 6)}>↷</button><button disabled={status !== "ready"} aria-label="Zoom in" onClick={() => zoom(true)}>+</button>{!expanded && <button onClick={onExpand}>Expand</button>}</div>
+    <div className="button-row viewer-buttons"><button disabled={status !== "ready"} aria-label="Zoom out" onClick={() => zoom(false)}>−</button><button disabled={status !== "ready"} aria-label="Rotate left" onClick={() => orbit(-Math.PI / 6)}>↶</button><button disabled={status !== "ready"} onClick={() => {ref.current.cameraOrbit = artifact.viewer.orbit; ref.current.cameraTarget = "auto auto auto"; ref.current.fieldOfView = "auto";}}>Reset</button><button disabled={status !== "ready"} aria-label="Rotate right" onClick={() => orbit(Math.PI / 6)}>↷</button><button disabled={status !== "ready"} aria-label="Zoom in" onClick={() => zoom(true)}>+</button>{!expanded && <button onClick={onExpand}>Expand</button>}</div>
   </div>;
 }

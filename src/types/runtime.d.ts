@@ -1,6 +1,5 @@
 interface Window {
   XR8: typeof XR8;
-  load8thWallSpace?: (spaceName: string) => void;
   initializeMuseumScene?: () => Promise<void>;
 }
 
@@ -16,5 +15,5 @@ declare const XR8: {
 };
 
 interface WindowEventMap {
-  AR_MODEL_CLICKED: CustomEvent<{ targetScene: string }>;
+  AR_MODEL_CLICKED: CustomEvent<{ artifact: string }>;
 }

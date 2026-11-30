@@ -1,0 +1,10 @@
+{
+  "Ancient Rome": {
+    "map": "rome.svg",
+    "mapAlt": "Schematic regional guide to Ancient Rome, around Italy and the Mediterranean"
+  },
+  "Ancient Egypt": {
+    "map": "egypt.svg",
+    "mapAlt": "Schematic regional guide to Ancient Egypt, around Egypt and the Nile"
+  }
+}

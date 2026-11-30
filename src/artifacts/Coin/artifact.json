@@ -1,0 +1,73 @@
+{
+  "catalogId": "ARF-174",
+  "name": "Denarius Silver Coin",
+  "character": "callityche",
+  "material": "Silver",
+  "era": "Republican Period",
+  "region": "Ancient Rome",
+  "description": "An ancient silver coin featuring intricate profiles, used for trade across the vast Roman territory.",
+  "didYouKnow": "The denarius was the standard silver coin of the Roman economy for over 400 years.",
+  "history": "Minting coins was a primary way for Roman leaders to spread their image and propaganda across the empire.",
+  "ar": {
+    "position": [0, -0.125, 0.25],
+    "rotation": [0, 0, 0],
+    "scale": 37.5
+  },
+  "quiz": [
+    {
+      "prompt": "What was the denarius made from?",
+      "choices": [
+        "Gold",
+        "Silver",
+        "Wood",
+        "Stone"
+      ],
+      "answer": 1,
+      "explanation": "The catalog lists silver as its material."
+    },
+    {
+      "prompt": "What was one use of this coin?",
+      "choices": [
+        "Building walls",
+        "Writing laws",
+        "Trade",
+        "Mummification"
+      ],
+      "answer": 2,
+      "explanation": "The description says the coins were used for trade across Roman territory."
+    },
+    {
+      "prompt": "For how long was the denarius a standard coin?",
+      "choices": [
+        "Over 400 years",
+        "One year",
+        "Ten years",
+        "One month"
+      ],
+      "answer": 0,
+      "explanation": "The Did You Know section describes over 400 years of use."
+    },
+    {
+      "prompt": "Why did leaders mint coins bearing their images?",
+      "choices": [
+        "To replace roads",
+        "To hide their identity",
+        "To make textiles",
+        "To spread their image and propaganda"
+      ],
+      "answer": 3,
+      "explanation": "Coins were a way to spread leaders' images and propaganda across the empire."
+    },
+    {
+      "prompt": "Which region does this catalog associate with the coin?",
+      "choices": [
+        "Ancient Egypt",
+        "Ancient Rome",
+        "Ancient China",
+        "Ancient India"
+      ],
+      "answer": 1,
+      "explanation": "The catalog's broad region is Ancient Rome."
+    }
+  ]
+}

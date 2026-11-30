@@ -3,9 +3,12 @@ const VirtualModulesPlugin = require('webpack-virtual-modules')
 
 const SCENE_INIT_CONTENT = `
 import scene from './.expanse.json'
+import {arSceneObjects} from './content/registry'
 
 delete scene.history
 delete scene.historyVersion
+// Artifact image targets and models come from src/artifacts/*, not the exported scene.
+Object.assign(scene.objects, arSceneObjects(scene.entrySpaceId))
 
 let initialization
 window.initializeMuseumScene = () => {
@@ -26,6 +29,7 @@ if (module.hot) {
 
       delete updatedScene.history
       delete updatedScene.historyVersion
+      Object.assign(updatedScene.objects, arSceneObjects(updatedScene.entrySpaceId))
 
       if (initialization) {
         window.ecs.application.getScene().updateBaseObjects(updatedScene.objects)
